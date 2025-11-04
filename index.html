@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luh Travels</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #cde8ff, #f6fff8);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      background-color: #0077b6;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #90e0ef;
+    }
+
+    .hero {
+      margin-top: 100px;
+      height: 85vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px 40px;
+      border-radius: 10px;
+    }
+
+    section {
+      padding: 80px 40px;
+    }
+
+    h2.section-title {
+      font-size: 2em;
+      color: #0077b6;
+      margin-bottom: 20px;
+    }
+
+    .destinos-container, .pacotes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      color: #0077b6;
+    }
+
+    .card-content p {
+      font-size: 0.95em;
+      margin-bottom: 5px;
+    }
+
+    .contact-info {
+      font-size: 1.1em;
+      line-height: 1.8em;
+    }
+
+    .contact-info a {
+      color: #0077b6;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #0077b6;
+      color: white;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #0077b6;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Luh Travels</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="menu">
+        <li><a href="#destinos">Destinos</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Explore o mundo com a Luh Travels ✈️</h2>
+  </section>
+
+  <!-- DESTINOS -->
+  <section id="destinos">
+    <h2 class="section-title">Destinos Incríveis</h2>
+    <div class="destinos-container">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Paris">
+        <div class="card-content">
+          <h3>Paris - França</h3>
+          <p><strong>Valor:</strong> R$ 4.500</p>
+          <p><strong>Duração:</strong> 7 dias</p>
+          <p><strong>Inclui:</strong> Passagem aérea, hotel 4⭐, café da manhã e city tour.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Maldivas">
+        <div class="card-content">
+          <h3>Ilhas Maldivas</h3>
+          <p><strong>Valor:</strong> R$ 8.900</p>
+          <p><strong>Duração:</strong> 5 dias</p>
+          <p><strong>Inclui:</strong> Voo + Resort all inclusive + Passeios marítimos.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff" alt="Nova York">
+        <div class="card-content">
+          <h3>Nova York - EUA</h3>
+          <p><strong>Valor:</strong> R$ 5.700</p>
+          <p><strong>Duração:</strong> 6 dias</p>
+          <p><strong>Inclui:</strong> Passagem + hotel 3⭐ + translado + ingressos.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559511260-66a654ae982a" alt="Gramado">
+        <div class="card-content">
+          <h3>Gramado - Brasil</h3>
+          <p><strong>Valor:</strong> R$ 1.800</p>
+          <p><strong>Duração:</strong> 4 dias</p>
+          <p><strong>Inclui:</strong> Hotel + café da manhã + passeio turístico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACOTES -->
+  <section id="pacotes">
+    <h2 class="section-title">Pacotes Especiais</h2>
+    <div class="pacotes-container">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b" alt="Pacote Europa">
+        <div class="card-content">
+          <h3>Tour Europa Clássica</h3>
+          <p><strong>Valor:</strong> R$ 12.900</p>
+          <p><strong>Duração:</strong> 15 dias</p>
+          <p>França, Itália, Espanha e Inglaterra com guia exclusivo e hospedagem 4⭐.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581320547498-8c12f782d7d1" alt="Pacote América do Sul">
+        <div class="card-content">
+          <h3>Maravilhas da América do Sul</h3>
+          <p><strong>Valor:</strong> R$ 7.200</p>
+          <p><strong>Duração:</strong> 10 dias</p>
+          <p>Chile, Argentina e Peru com transporte, hotel e alimentação inclusos.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4" alt="Pacote Nordeste">
+        <div class="card-content">
+          <h3>Encantos do Nordeste</h3>
+          <p><strong>Valor:</strong> R$ 2.500</p>
+          <p><strong>Duração:</strong> 6 dias</p>
+          <p>Salvador, Maceió e Porto de Galinhas com passeios e hospedagem completa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2 class="section-title">Entre em Contato</h2>
+    <div class="contact-info">
+      <p>📞 WhatsApp: <a href="https://wa.me/5581999999999" target="_blank">(81) 99999-9999</a></p>
+      <p>📧 E-mail: <a href="mailto:contato@luhtravels.com.br">contato@luhtravels.com.br</a></p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2 class="section-title">Sobre a Luh Travels</h2>
+    <p>
+      🌍 Fundada em 2015, a <strong>Luh Travels</strong> nasceu com o propósito de tornar o sonho de viajar acessível a todos.  
+      Com uma equipe apaixonada por turismo, oferecemos experiências únicas, seguras e inesquecíveis em diversos destinos do mundo.  
+      <br><br>
+      ✨ <strong>Missão:</strong> Proporcionar felicidade através de viagens memoráveis.  
+      <br>
+      💼 <strong>Valores:</strong> Comprometimento, confiança, transparência e amor pelo que fazemos.  
+      <br><br>
+      Somos uma empresa responsável, reconhecida pela qualidade dos serviços e pela satisfação de nossos clientes.  
+      Fazer pessoas mais felizes é o nosso destino!
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Luh Travels | Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
